@@ -17,6 +17,7 @@ services:
           - ./data/mariadb:/var/lib/mysql
         networks:
           glpi:
+          backup:
         healthcheck:
           test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
           start_period: 10s
@@ -106,20 +107,20 @@ services:
         volumes:
           - ${MYSQL_BACKUP_PATH}/glpi_backup:/backup
         networks:
-          glpi:
+          backup:
         environment:
           - MYSQL_HOST=database
           - MYSQL_USER=${MYSQL_DB_USER}
           - MYSQL_PASS=${MYSQL_DB_PASSWORD}
           - MAX_BACKUPS=10
           - INIT_BACKUP=0
-          - TZ="Europe/Berlin"
-          # Every day at 03:00
+          - TZ=Europe/Berlin
+          # Every day at 20:00
           - CRON_TIME=0 20 * * *
           # Make it small
           - GZIP_LEVEL=9
           # As of MySQL 8.0.21 this is needed
-          - MYSQLDUMP_OPTS=--no-tablespaces
+          - MYSQLDUMP_OPTS=--no-tablespaces --single-transaction
         healthcheck:
           disable: true
         restart: unless-stopped
@@ -129,3 +130,5 @@ networks:
     ipam:
       config:
         - subnet: 172.22.0.0/24
+  backup:
+    internal: true
