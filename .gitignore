@@ -3,4 +3,4 @@ data/config/*
 data/glpi/*
 data/plugins/*
 data/marketplace/*
-
+conf/ssl/*
