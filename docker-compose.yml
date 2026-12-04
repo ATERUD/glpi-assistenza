@@ -9,9 +9,9 @@ services:
         mem_limit: 1g
         restart: unless-stopped
         environment:
-            MYSQL_DATABASE: glpi
-            MYSQL_USER: ${MYSQL_DB_USER}
-            MYSQL_PASSWORD: ${MYSQL_DB_PASSWORD}
+            #MYSQL_DATABASE: glpi
+            #MYSQL_USER: ${MYSQL_DB_USER}
+            #MYSQL_PASSWORD: ${MYSQL_DB_PASSWORD}
             MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
         volumes:
           - ./data/mariadb:/var/lib/mysql
@@ -26,7 +26,7 @@ services:
           retries: 3
 
     glpi:
-        image: "glpi/glpi:11.0.13"
+        image: "glpi/glpi:12.0.3"
         container_name: glpi
         mem_limit: 1g
         restart: unless-stopped
@@ -46,7 +46,6 @@ services:
           - ./data/marketplace:/var/glpi/marketplace
         networks:
           glpi:
-            ipv4_address: 172.22.0.5
 
         environment:
           - GLPI_SKIP_AUTOINSTALL=true
@@ -61,7 +60,7 @@ services:
           start_period: 60s 
 
     glpi-test:
-        image: "glpi/glpi:11.0.13"
+        image: "glpi/glpi:12.0.3"
         container_name: glpi-test
         mem_limit: 512m 
         pids_limit: 200
@@ -110,8 +109,8 @@ services:
           backup:
         environment:
           - MYSQL_HOST=database
-          - MYSQL_USER=${MYSQL_DB_USER}
-          - MYSQL_PASS=${MYSQL_DB_PASSWORD}
+          - MYSQL_USER=${MYSQL_BACKUP_USER}
+          - MYSQL_PASS=${MYSQL_BACKUP_PASSWORD}
           - MAX_BACKUPS=10
           - INIT_BACKUP=0
           - TZ=Europe/Berlin
